@@ -1,218 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f8f5">
-  <title>Aven Chat</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
-      background: #f8f8f5;
-      color: #20201e;
-      font-synthesis: none;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      background:
-        radial-gradient(ellipse at 50% -20%, rgba(200, 239, 117, .2), transparent 55%),
-        #f8f8f5;
-    }
-
-    header {
-      width: min(100% - 40px, 900px);
-      margin: 0 auto;
-      padding: 24px 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid #e8e8e1;
-    }
-
-    .logo {
-      width: 23px;
-      height: 23px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      transform: rotate(-17deg);
-    }
-
-    .logo span {
-      display: block;
-      width: 6px;
-      border-radius: 100%;
-      background: #87b84a;
-    }
-
-    .logo span:nth-child(1),
-    .logo span:nth-child(3) { height: 13px; }
-    .logo span:nth-child(1) { transform: rotate(-30deg); }
-    .logo span:nth-child(2) { height: 21px; }
-    .logo span:nth-child(3) { transform: rotate(30deg); }
-
-    .brand-name {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-    }
-
-    .brand-period { color: #769d35; }
-
-    .status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      margin-right: 5px;
-      border-radius: 50%;
-      background: #8ebd4d;
-      vertical-align: 1px;
-    }
-
-    h1 { margin: 0; font-size: 20px; letter-spacing: -1px; }
-    .subtitle { margin-top: 3px; color: #73736d; font-size: 12px; }
-
-    main {
-      width: min(100% - 40px, 760px);
-      margin: 0 auto;
-      padding: 36px 0 24px;
-    }
-
-    #messages {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      padding-bottom: 24px;
-    }
-
-    .welcome {
-      margin: 14vh auto 0;
-      max-width: 500px;
-      text-align: center;
-    }
-
-    .welcome h2 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 36px); letter-spacing: -1px; }
-    .welcome p { margin: 0; color: #77776e; line-height: 1.7; }
-
-    .message {
-      max-width: 88%;
-      padding: 14px 17px;
-      border: 1px solid #eee;
-      border-radius: 10px;
-      line-height: 1.65;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .message.user {
-      align-self: flex-end;
-      background: #f0efe9;
-      border-color: #e8e8e1;
-    }
-
-    .message.assistant {
-      align-self: flex-start;
-      background: #fff;
-      color: #44443e;
-    }
-
-    .message.error {
-      color: #8d3434;
-      border-color: #e6baba;
-      background: #fff3f1;
-    }
-
-    form {
-      position: sticky;
-      bottom: 14px;
-      width: min(100% - 40px, 760px);
-      margin: 0 auto 14px;
-      padding: 9px;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      border: 1px solid #e9e9e3;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, .97);
-      box-shadow: 0 12px 35px rgba(37, 37, 27, .08);
-    }
-
-    textarea {
-      flex: 1;
-      max-height: 180px;
-      min-height: 42px;
-      padding: 11px 10px;
-      resize: vertical;
-      border: 0;
-      outline: 0;
-      color: #20201e;
-      background: transparent;
-      font: inherit;
-      line-height: 1.45;
-    }
-
-    textarea::placeholder { color: #aaa9a1; }
-
-    button {
-      width: 42px;
-      height: 42px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 5px;
-      color: white;
-      background: #242420;
-      cursor: pointer;
-      transition: background .15s, opacity .15s;
-    }
-
-    button:hover { background: #4a4a42; }
-    button:disabled { opacity: .5; cursor: wait; }
-    button svg { width: 19px; height: 19px; }
-
-    .hint {
-      margin: 0 auto 10px;
-      color: #85857c;
-      font-size: 11px;
-      text-align: center;
-    }
-
-    @media (max-width: 520px) {
-      header { width: min(100% - 28px, 900px); padding: 17px 0; }
-      main { width: min(100% - 28px, 760px); padding-top: 20px; }
-      form { width: min(100% - 28px, 760px); }
-      .message { max-width: 95%; }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aven</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="logo" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div>
-      <h1 class="brand-name">aven<span class="brand-period">.</span></h1>
-      <div class="subtitle"><span class="status-dot"></span>Thoughtful AI for all the things you do</div>
-    </div>
-  </header>
-
-  <main>
-    <section id="messages" aria-live="polite" aria-label="Conversation">
-      <div class="welcome" id="welcome">
-        <h2>What’s on your mind?</h2>
-        <p>Ask a question, explore an idea, or start with whatever you’re thinking about.</p>
+  <div class="app">
+    <header class="app-header">
+      <div class="title">
+        <span class="dot online" id="statusDot"></span>
+        <h1>Aven</h1>
       </div>
-    </section>
-  </main>
+      <div class="actions">
+        <button id="clearBtn" class="ghost" title="Clear chat">🗑 Clear</button>
+      </div>
+    </header>
 
-  <form id="chat-form">
-    <textarea id="prompt" aria-label="Message" placeholder="Message Aven…" rows="1" required></textarea>
-    <button id="send" type="submit" aria-label="Send message" title="Send">
-      <svg viewBox="0 0 24 24"
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <form id="chatForm" class="composer" autocomplete="off">
+      <textarea id="input" rows="1" placeholder="Type a message…  (Enter to send, Shift+Enter for newline)"></textarea>
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
